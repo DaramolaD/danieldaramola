@@ -8,10 +8,6 @@ type PageProps = {
 };
 
 export async function generateStaticParams() {
-  console.log(
-    "PROJECT SLUGS:",
-    projects.map((p) => p.slug),
-  );
   return projects.map((p) => ({
     slug: p.slug,
   }));
@@ -48,7 +44,7 @@ export default async function ProjectPage({ params }: PageProps) {
         }}
       />
 
-      <div className="container-site pb-[var(--section-y)]">
+      <div className="mx-auto max-w-[1360px] px-6 pb-20 md:px-10 md:pb-28">
         <ProjectDetail project={project} />
       </div>
     </main>

@@ -1,21 +1,12 @@
 import type { Metadata } from "next";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
-import { Instrument_Serif, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import { ContactShell } from "@/components/layout/ContactShell";
-import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { createMetadata, organizationJsonLd } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Contact } from "@/components/sections/Contact";
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  display: "swap",
-  weight: "400",
-  style: ["normal", "italic"],
-});
 
 const inter = Inter({
   variable: "--font-inter",
@@ -40,7 +31,7 @@ export default function RootLayout({
     <html
       lang="en"
       id="top"
-      className={`${instrumentSerif.variable} ${inter.variable} h-full antialiased`}
+      className={`${inter.variable} h-full antialiased`}
     >
       {isGtm && analyticsId ? <GoogleTagManager gtmId={analyticsId} /> : null}
       {isGa4 && analyticsId ? <GoogleAnalytics gaId={analyticsId} /> : null}
@@ -52,7 +43,6 @@ export default function RootLayout({
         <ContactShell>
           <SiteHeader />
           {children}
-          {/* <SiteFooter /> */}
           <Contact />
         </ContactShell>
         <Analytics />

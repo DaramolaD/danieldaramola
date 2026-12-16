@@ -94,22 +94,20 @@ const allProjects: Project[] = [
   {
     slug: "sytemap",
 
-    tag: "PropTech SaaS",
+    tag: "Real estate platform",
 
     name: "Sytemap",
 
     title: "Sytemap Real Estate Operations Platform",
 
     tagline:
-      "Estate agents and buyers had no shared system, with deals happening mostly over phone calls and WhatsApp. Built a multi-role platform unifying plot discovery, instalment checkouts, and document management across buyers, agents, managers, and admins. One system, five user types, zero data leakage between roles.",
-
-    summary:
-      "An API-integrated real estate management platform connecting property discovery, client purchasing, estate administration, agent commissions and operational dashboards.",
-
-    problem:
       "Estate agents and buyers had no shared system, with deals happening mostly over phone calls and WhatsApp. Built a multi-role platform unifying plot discovery, instalment checkouts, and document management across buyers, agents, managers, and admins.",
 
-    role: "Product (Frontend) Engineer",
+    summary: "A real estate platform where buyers find and pay for plots, and agents, managers and admins run estates, commissions and documents.",
+
+    problem: "Agents and buyers had no shared system. Deals ran over phone calls and WhatsApp, so plot availability, payments and documents were hard to keep track of.",
+
+    role: "Product engineer (frontend)",
 
     team: "GText Land / GText Projects",
 
@@ -121,7 +119,7 @@ const allProjects: Project[] = [
 
     timeline: "July 2025 - July 2026",
 
-    status: "Production-oriented MVP",
+    status: "MVP",
 
     image: projectSytemap,
 
@@ -199,11 +197,9 @@ const allProjects: Project[] = [
     ],
 
     impact: [
-      "Replaced fragmented agent-buyer communication with a unified multi-role workflow",
-
-      "Built plot-level discovery with map-based selection, instalment checkout, and document generation",
-
-      "Implemented role-based access across 5 user types with scoped data visibility per role",
+      "Built plot discovery on an estate map, with instalment checkout and document generation",
+      "Set up role-based access for 5 user types, each seeing only their own data",
+      "Moved agent and buyer deals from WhatsApp into one shared workflow"
     ],
 
     overview: [
@@ -275,40 +271,25 @@ const allProjects: Project[] = [
 
     responsibilities: [
       "Frontend architecture",
-
       "API integration",
-
-      "Dashboard development",
-
-      "Authentication workflows",
-
-      "Property management interfaces",
-
-      "State management",
-
-      "Reusable component development",
-
-      "UX implementation",
+      "Dashboards for each role",
+      "Login and permissions",
+      "Property and plot screens"
     ],
 
     highlights: [
       {
-        title: "Multi-role dashboard architecture",
-
-        body: "Built separate experiences for clients, agents, admins, accountants and legal teams while maintaining shared UI patterns.",
+        title: "Estate map",
+        body: "Buyers browse estates on a map, see plot boundaries and choose an available plot."
       },
-
       {
-        title: "Property transaction workflow",
-
-        body: "Implemented estate discovery, plot selection, cart flows, invoices, payments and document management.",
+        title: "Buying a plot",
+        body: "Cart, invoices, instalment payments and the documents that go with each purchase."
       },
-
       {
-        title: "Interactive mapping",
-
-        body: "Integrated map-based estate exploration using location data, boundaries and plot visualization.",
-      },
+        title: "A dashboard for each role",
+        body: "Separate views for clients, agents, admins, accountants and legal, built from shared components."
+      }
     ],
 
     phases: [
@@ -336,27 +317,14 @@ const allProjects: Project[] = [
 
     outcomes: [
       {
-        metric: "5+",
-        label: "Operational user roles supported",
-      },
-
-      {
-        metric: "Multi",
-        label: "Estate management capability",
-      },
-
-      {
-        metric: "End-to-end",
-        label: "Property workflow coverage",
-      },
+        metric: "5",
+        label: "User roles"
+      }
     ],
 
     learnings: [
-      "Complex business applications become easier to maintain when architecture follows user roles and workflows.",
-
-      "Real estate software requires both spatial thinking through maps and transactional thinking through payments and documents.",
-
-      "Reusable frontend systems reduce complexity when products contain many dashboards.",
+      "Organising the code around user roles kept a large app manageable as more dashboards were added.",
+      "Real estate software is half maps and half payments, and both have to be solid before buyers trust it."
     ],
 
     n: "01",
@@ -364,7 +332,7 @@ const allProjects: Project[] = [
   {
     slug: "stationmag",
 
-    tag: "Fuel Operations SaaS",
+    tag: "Fuel station software",
 
     name: "StationMag",
 
@@ -373,13 +341,11 @@ const allProjects: Project[] = [
     tagline:
       "Fuel station operators were managing dispensing logs, pricing changes, and inventory in spreadsheets across multiple sites. Replaced it with a real-time typed dashboard across 13 operational modules (pumps, dispensing, pricing, transactions, inventory, and audit reports) with role-based access for station managers, supervisors, and admins.",
 
-    summary:
-      "A fuel station management platform designed to centralize operational visibility across stations, pumps, transactions, pricing workflows, reporting and user access control.",
+    summary: "Software for fuel companies to run all their stations from one place: pump sales, fuel prices, stock, reports and who can see what.",
 
-    problem:
-      "Fuel station operators were managing dispensing logs, pricing changes, and inventory in spreadsheets across multiple sites, creating data inaccuracies and reporting bottlenecks.",
+    problem: "Station operators were tracking pump sales, price changes and stock in spreadsheets at each site. The numbers often didn't match between stations, and reports were slow to put together.",
 
-    role: "Frontend Engineer",
+    role: "Frontend engineer",
 
     team: "Internal Product",
 
@@ -391,7 +357,7 @@ const allProjects: Project[] = [
 
     timeline: "March 2026 - May 2026",
 
-    status: "MVP / Active Development",
+    status: "In development",
 
     image: projectStationMag,
 
@@ -459,11 +425,9 @@ const allProjects: Project[] = [
     ],
 
     impact: [
-      "Engineered a typed data layer covering 13 operational modules with export-ready reporting",
-
-      "Built role-based workflows scoped per user type so no operator sees data outside their remit",
-
-      "Replaced manual logs with a real-time dashboard that handles multi-site operations from one view",
+      "Built the frontend for 13 operational modules, from pump sales to reports, with data exports",
+      "Set up role-based access so each user only sees the stations and data meant for them",
+      "Replaced manual logs with one dashboard covering every station"
     ],
 
     overview: [
@@ -537,46 +501,29 @@ const allProjects: Project[] = [
 
     responsibilities: [
       "Frontend architecture",
-
-      "Admin dashboard development",
-
-      "API integration",
-
-      "React Query data workflows",
-
-      "Authentication implementation",
-
-      "Role-based UI access",
-
-      "Reporting interfaces",
-
-      "Reusable component development",
+      "Dashboards and reporting screens",
+      "API integration with React Query",
+      "Login and role-based access",
+      "Shared UI components"
     ],
 
     highlights: [
       {
-        title: "Operational analytics dashboard",
-
-        body: "Created dashboards displaying revenue, fuel activity, transaction trends, payment breakdowns and station performance.",
+        title: "Station dashboard",
+        body: "Revenue, fuel sold, transactions and payment breakdowns for each station on one screen."
       },
-
       {
-        title: "Reporting and export workflows",
-
-        body: "Implemented transaction filtering and export workflows supporting operational reporting needs.",
+        title: "Reports and exports",
+        body: "Transactions can be filtered and exported, so managers don't rebuild reports by hand."
       },
-
       {
-        title: "Access control system",
-
-        body: "Built role-aware navigation and permission-based interfaces for different operational users.",
+        title: "Role-based access",
+        body: "Navigation and actions change with the user's role. An operator never sees admin controls."
       },
-
       {
-        title: "Reusable admin components",
-
-        body: "Developed shared tables, filters, cards, dialogs and UI patterns for scalable dashboard expansion.",
-      },
+        title: "Shared components",
+        body: "Tables, filters, cards and dialogs built once and reused, so new modules go in quickly."
+      }
     ],
 
     phases: [
@@ -604,32 +551,14 @@ const allProjects: Project[] = [
 
     outcomes: [
       {
-        metric: "10+",
-        label: "Operational modules implemented",
-      },
-
-      {
-        metric: "Multi",
-        label: "Station management capability",
-      },
-
-      {
-        metric: "Role-based",
-        label: "Access control workflow",
-      },
-
-      {
-        metric: "Export-ready",
-        label: "Reporting system",
-      },
+        metric: "13",
+        label: "Operational modules"
+      }
     ],
 
     learnings: [
-      "Operational software depends on clear domain modelling because every workflow represents a real business process.",
-
-      "Dashboards are most effective when they reduce decision-making time rather than simply display more data.",
-
-      "Permission systems should be designed alongside product architecture, not added later.",
+      "A dashboard is only useful if it helps someone decide faster. Showing more numbers doesn't do that on its own.",
+      "Permissions have to be planned with the app's structure from the start. Adding them later means reworking every screen."
     ],
 
     n: "02",
@@ -638,7 +567,7 @@ const allProjects: Project[] = [
   {
     slug: "gtextfarm",
 
-    tag: "AgriTech Prototype",
+    tag: "Agritech prototype",
 
     name: "GTextFarm Cooperative",
 
@@ -647,13 +576,11 @@ const allProjects: Project[] = [
     tagline:
       "Farm investors had no visibility into operations, relying solely on phone calls and PDFs. Built an interactive monitoring platform with live poultry cycle tracking, farm analytics, and investor-facing dashboards that made the operation legible without a site visit.",
 
-    summary:
-      "A product prototype demonstrating how poultry operators and investors could monitor farm performance, operational activities and reporting through a unified digital experience.",
+    summary: "A clickable prototype showing how poultry farm investors could follow their farm's performance online instead of waiting for calls and PDFs.",
 
-    problem:
-      "Farm investors had no visibility into operations, relying solely on phone calls and PDFs, creating communication delays and investor friction.",
+    problem: "Farm investors had no direct view of operations. Updates came by phone call or PDF, so simple questions took a long time to answer.",
 
-    role: "Full Stack Software Engineer",
+    role: "Full-stack engineer",
 
     team: "Internal Product",
 
@@ -665,7 +592,7 @@ const allProjects: Project[] = [
 
     timeline: "June 2026",
 
-    status: "Interactive Prototype",
+    status: "Prototype",
 
     image: projectGTextFarm,
 
@@ -716,11 +643,8 @@ const allProjects: Project[] = [
     ],
 
     impact: [
-      "Built real-time poultry monitoring experience with live cycle data and farm health metrics",
-
-      "Created investor transparency dashboard showing operational performance without site visits",
-
-      "Architected the full stack: data layer, API, and interactive frontend from scratch",
+      "Built the prototype end to end: data, API and interactive frontend",
+      "Designed an investor dashboard showing flock cycles and farm health without a site visit"
     ],
 
     overview: [
@@ -788,44 +712,25 @@ const allProjects: Project[] = [
 
     responsibilities: [
       "Frontend architecture",
-
-      "Responsive interface development",
-
-      "Component design",
-
-      "Animation implementation",
-
-      "Dashboard prototype development",
-
-      "SEO metadata setup",
-
-      "SSR error handling",
+      "Dashboard prototype",
+      "Responsive layout",
+      "Animations",
+      "SEO and error handling"
     ],
 
     highlights: [
       {
-        title: "Interactive monitoring experience",
-
-        body: "Built animated operational dashboards showing how farm conditions and performance indicators could be presented.",
+        title: "Investor dashboard",
+        body: "Shows each flock cycle, farm health and expected returns the way a live system would, using simulated data."
       },
-
       {
-        title: "Visual product communication",
-
-        body: "Translated a complex agricultural technology concept into an accessible digital experience for users and stakeholders.",
+        title: "Explaining the product",
+        body: "Turned a complicated farming investment idea into pages a first-time investor can follow."
       },
-
       {
-        title: "Motion and interaction system",
-
-        body: "Implemented reusable reveal animations, transitions, counters and interactive UI behaviors.",
-      },
-
-      {
-        title: "Application resilience",
-
-        body: "Added application-level error states, route handling and accessibility considerations.",
-      },
+        title: "Purposeful animation",
+        body: "Counters and transitions that show how the numbers change over a cycle."
+      }
     ],
 
     phases: [
@@ -851,29 +756,11 @@ const allProjects: Project[] = [
       },
     ],
 
-    outcomes: [
-      {
-        metric: "1",
-        label: "Interactive product prototype",
-      },
-
-      {
-        metric: "Multi",
-        label: "Operational scenarios demonstrated",
-      },
-
-      {
-        metric: "Responsive",
-        label: "Desktop and mobile experiences",
-      },
-    ],
+    outcomes: [],
 
     learnings: [
-      "Prototype interfaces must clearly distinguish simulated experiences from production systems.",
-
-      "Motion design is most valuable when it explains change, relationships or operational state.",
-
-      "Complex technical products become easier to understand when user experience leads the explanation.",
+      "A prototype should make it obvious which data is simulated, so nobody mistakes it for the real system.",
+      "Animation helps when it shows something changing. Anywhere else it gets in the way."
     ],
 
     n: "03",
@@ -1150,7 +1037,7 @@ const allProjects: Project[] = [
   {
     slug: "monte-do-alecrim",
 
-    tag: "PropTech · Sales Web App",
+    tag: "Land sales web app",
 
     name: "Monte do Alecrim",
 
@@ -1159,13 +1046,11 @@ const allProjects: Project[] = [
     tagline:
       "Live sales site for a land company in the Algarve, Portugal. Buyers abroad pick a plot from drone footage, check prices and drive times, and send an enquiry straight to the sales team. I built it end to end in four days.",
 
-    summary:
-      "A Next.js 16 web app selling 23 building plots across three Algarve sites: an interactive drone plot picker, a live location map, a payment calculator and an enquiry pipeline to the sales inbox.",
+    summary: "A live sales site for 23 building plots in the Algarve, Portugal. Buyers pick a plot from drone footage, check where it is and what it costs, and send an enquiry to the sales team.",
 
-    problem:
-      "Most buyers of Algarve building land live abroad and can't walk the plots. Before they book a visit or pay a reservation, they need to see the exact plot, its price and status, how far it is from the airport and how to check the paperwork, on a phone, fast.",
+    problem: "Most buyers live abroad and can't walk the plots. Before booking a visit they want to see the exact plot, its price, how far it is from the airport and how to check the paperwork, all on their phone.",
 
-    role: "Full-stack engineer",
+    role: "Full-stack engineer and designer",
 
     team: "Luxan Studios",
 
@@ -1177,7 +1062,7 @@ const allProjects: Project[] = [
 
     timeline: "November 2026",
 
-    status: "Live · AI chat and automation next",
+    status: "Live",
 
     image: projectMonteHero,
 
@@ -1188,7 +1073,7 @@ const allProjects: Project[] = [
     gallery: [
       {
         image: projectMontePlots,
-        alt: "Plot picker with an aerial view of plots coloured by status and a detail card for plot 06",
+        alt: "Interactive plot map with an aerial view of plots coloured by status and a detail card for plot 06",
       },
       {
         image: projectMonteLocation,
@@ -1251,13 +1136,9 @@ const allProjects: Project[] = [
     ],
 
     impact: [
-      "Built a drag-to-orbit plot picker over ~290 pre-rendered drone frames across 3 sites, with 23 plots traced as SVG polygons in drone, plan and sketch views",
-
-      "Shipped an interactive map on open data with zero paid APIs: MapLibre loads only when scrolled into view, so it adds nothing to the first screen",
-
-      "Built the enquiry flow with server-side validation, spam filtering and clear error handling, so no buyer enquiry gets silently lost",
-
-      "Built a scripted demo mode (8 scenes) that drives the live product for screen recordings, so marketing content is captured from the real app",
+      "Built an interactive plot map on drone photos of the land: tap any of the 23 plots to see its size, price and availability",
+      "Built the location map on free OpenStreetMap data, so the client pays nothing for maps",
+      "Built the enquiry form so leads go straight to the sales inbox and none get silently lost"
     ],
 
     overview: [
@@ -1281,13 +1162,13 @@ const allProjects: Project[] = [
     ],
 
     solution:
-      "A Next.js 16 app driven by typed content files. Plot polygons are traced once per site in a fixed coordinate space and drawn as SVG over a pre-rendered drone frame sequence. The map library is imported only when its section nears the viewport, on open tiles. Drive times are computed ahead of time from OpenStreetMap routing and stored as data. Enquiries go through one hardened API route to the sales inbox.",
+      "I built the site in Next.js so buyers can do their research from a phone. Each plot is outlined on drone photos of the land, with its size, price and availability one tap away. A map shows the drive to the airport, hospitals and beaches, built on free OpenStreetMap data so there's no map bill. Enquiries go straight to the sales inbox, and plots and prices sit in simple data files the team can update without touching the page code.",
 
     approach: [
       {
-        title: "Drone plot picker",
+        title: "Interactive plot map",
 
-        body: "Built from about 95 drone photos per site that rotate as you drag. Buyers tap a plot to see its size, price and availability. It runs smoothly on phones, where video scrubbing stutters.",
+        body: "Built on drone photos of each site. Buyers tap a plot to see its size, price and availability.",
       },
 
       {
@@ -1316,7 +1197,7 @@ const allProjects: Project[] = [
     ],
 
     features: [
-      "Drag-to-orbit drone plot picker",
+      "Interactive plot map on drone photos",
 
       "Plan and sketch plot views",
 
@@ -1340,47 +1221,32 @@ const allProjects: Project[] = [
     ],
 
     responsibilities: [
-      "Architecture and content model",
-
-      "Interactive plot maps",
-
-      "MapLibre location map",
-
-      "Enquiry API and email delivery",
-
-      "Motion and the intro sequence",
-
-      "Image pipeline and performance",
-
-      "SEO and metadata",
-
-      "Demo tooling for content",
+      "Designed and built the whole web app, from design to launch",
+      "Set up how plots, prices and FAQs are stored, so the team can update them without touching code",
+      "Interactive plot map and location map",
+      "Payment calculator",
+      "Enquiry form that emails the sales team",
+      "Animations and the intro sequence",
+      "Image optimisation, page speed and SEO",
     ],
 
     highlights: [
       {
-        title: "Drone plot picker",
-
-        body: "Drag to orbit the site through its drone frames, then tap a plot traced on the image to see its size, build area, price and status. Each plot is coloured green, amber or red by status.",
+        title: "Interactive plot map",
+        body: "Drone photos of each site with every plot outlined and coloured by status. Tap a plot to see its size, price and whether it's still available, or switch to the plan view."
       },
-
       {
         title: "Location map",
-
-        body: "Flies from Europe to the Algarve to the chosen site, drawing flight arcs as Bézier curves and animating the real road route to Faro airport. When one site is selected, the others shrink to dots so its landmarks stay readable.",
+        body: "Starts with flight times from cities like London and Paris, then zooms to the chosen site. It shows the road route to Faro airport and drive times to nearby towns, the hospital, the beach and an international school."
       },
-
       {
-        title: "Enquiry pipeline",
-
-        body: "Visit and document requests are validated, filtered for bots and emailed to the sales inbox through Resend's API, with the buyer set as reply-to so sales can answer in one click.",
+        title: "Payment calculator",
+        body: "Buyers choose a plot, deposit and term and see the monthly cost straight away."
       },
-
       {
-        title: "Demo director",
-
-        body: "A hidden ?demo= mode with eight scripted scenes: eased scrolling, a visible cursor and timed clicks that wait for drone frames to load. Launch videos are recorded from the live product, not mock-ups.",
-      },
+        title: "Enquiry form",
+        body: "Visit and document requests are checked, filtered for spam and emailed to sales, with the buyer as reply-to so sales can answer in one click."
+      }
     ],
 
     phases: [
@@ -1395,7 +1261,7 @@ const allProjects: Project[] = [
         title: "Maps and plots",
 
         description:
-          "The drone plot picker, plot outlines per view and the MapLibre location map.",
+          "The interactive plot map, plot outlines per view and the MapLibre location map.",
       },
 
       {
@@ -1416,7 +1282,7 @@ const allProjects: Project[] = [
     outcomes: [
       {
         metric: "4 days",
-        label: "Empty repo to working core app",
+        label: "From first line of code to a working app",
       },
 
       {
@@ -1426,21 +1292,18 @@ const allProjects: Project[] = [
 
       {
         metric: "0",
-        label: "Paid APIs: open map and routing data",
+        label: "Paid map services: built on free, open map data",
       },
 
       {
         metric: "100",
-        label: "Lighthouse SEO and Best Practices",
+        label: "Google Lighthouse score for SEO and best practices",
       },
     ],
 
     learnings: [
-      "Next time I'd generate plot outlines from survey coordinates instead of tracing them by hand, so they could follow the camera through every frame.",
-
-      "Enquiries should land in a database or CRM as well as an inbox. The automation phase needs that data, and it's cheaper to add on day one.",
-
-      "Building demo tooling into the product paid for itself: launch videos come from the real app, so they never drift from what buyers see.",
+      "Next time I'd draw the plot outlines from survey coordinates instead of tracing them by hand. They'd be more accurate and quicker to update.",
+      "Enquiries should go into a database or CRM as well as the inbox. The planned automation needs that data, and it's cheaper to add on day one."
     ],
 
     n: "05",

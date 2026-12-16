@@ -22,9 +22,13 @@ export function ContactModal() {
   const [messageSubject, setMessageSubject] = useState(subject);
   const [message, setMessage] = useState("");
 
-  useEffect(() => {
+  // Reset the subject each time the modal opens (adjusting state during
+  // render instead of in an effect avoids an extra render pass).
+  const [wasOpen, setWasOpen] = useState(isOpen);
+  if (isOpen !== wasOpen) {
+    setWasOpen(isOpen);
     if (isOpen) setMessageSubject(subject);
-  }, [isOpen, subject]);
+  }
 
   useEffect(() => {
     if (!isOpen) return;
@@ -104,12 +108,12 @@ export function ContactModal() {
             <div className="shrink-0 border-b border-border bg-canvas px-5 py-5 sm:px-6">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+                  <p className="text-sm font-medium text-ink-muted">
                     Get in touch
                   </p>
                   <h2
                     id={titleId}
-                    className="mt-2 font-serif text-[clamp(1.5rem,4vw,1.875rem)] leading-tight tracking-tight text-ink"
+                    className="mt-2 font-sans text-[clamp(1.5rem,4vw,1.875rem)] font-semibold leading-tight tracking-tight text-ink"
                   >
                     Start a conversation
                   </h2>
@@ -224,7 +228,7 @@ export function ContactModal() {
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <button
                     type="submit"
-                    className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-ink bg-ink px-6 text-sm font-medium tracking-wide text-canvas transition-colors hover:bg-ink/90 sm:w-auto"
+                    className="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-ink bg-ink px-5 text-sm font-medium text-canvas transition-colors hover:border-accent hover:bg-accent sm:w-auto"
                   >
                     Send via email
                   </button>

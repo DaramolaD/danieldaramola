@@ -1,105 +1,97 @@
 "use client";
 
 import { FadeUp } from "@/components/motion/FadeUp";
-import { SectionLabel } from "./SectionLabel";
+
+const decisions = [
+  {
+    context: "StationMag · Multi-role operations",
+    title: "Role-based access and modular dashboards",
+    problem:
+      "Station operators, supervisors and admins each needed their own workflows without seeing controls meant for someone else.",
+    decision:
+      "Separate access by role and split the app into clear operational modules.",
+    implementation:
+      "Protected routes, role-aware navigation and typed data hooks across 13+ modules, using Next.js, TypeScript and TanStack Query.",
+  },
+  {
+    context: "GTextSuite & ISEYAA · Complex forms",
+    title: "Schema-driven forms and validation",
+    problem:
+      "Multi-step property onboarding, instalment checkouts and media uploads break easily when validation is scattered across components.",
+    decision:
+      "Define each form's rules in one schema and connect it directly to the form and its error messages.",
+    implementation:
+      "React Hook Form with Zod schemas, reusable field components and clear errors before anything is sent to the API.",
+  },
+  {
+    context: "TransOpsync · SaaS architecture",
+    title: "Keeping each customer's data separate",
+    problem:
+      "Independent delivery businesses share one platform but must never see each other's orders, fleets or dispatchers.",
+    decision:
+      "Build the separation into the database and queries from day one instead of adding it later.",
+    implementation:
+      "PostgreSQL schemas in Supabase with tenant-scoped tables, role mappings and modular service boundaries.",
+  },
+];
 
 export function ValuesSection() {
-  const pillars = [
-    {
-      num: "01",
-      title: "End-to-End Type Safety & Data Contracts",
-      subtitle: "Schema-first engineering",
-      body: "From database tables to client forms, every payload is strictly typed and validated using TypeScript and Zod. This eliminates silent runtime bugs and makes API evolution predictable, especially when the same schema powers five different user roles.",
-      highlights: ["Python (FastAPI)", "Next.js & TypeScript", "PostgreSQL / Alembic", "MongoDB / Mongoose"],
-    },
-    {
-      num: "02",
-      title: "Domain Modelling for Real-World Operations",
-      subtitle: "Built for physical workflows",
-      body: "Whether handling fuel station dispensing logs, tourism booking flows, or delivery fleet dispatch, I model the software directly against the physical operation, including the edge cases that only appear in the real world.",
-      highlights: ["Multi-Tenant SaaS", "RBAC Permissions", "Flutterwave Payments", "Audit Workflows"],
-    },
-    {
-      num: "03",
-      title: "High-Density, Responsive Interfaces",
-      subtitle: "Performance meets clarity",
-      body: "Dashboards with 13 operational modules need to load instantly and stay readable for an operator checking figures on a phone. I build fast, accessible component systems that make complex data actionable instead of just visible.",
-      highlights: ["TanStack Query & State", "Leaflet & Mapbox", "Radix UI & Tailwind", "Responsive Dashboards"],
-    },
-    {
-      num: "04",
-      title: "Maintainable & Team-Ready Codebases",
-      subtitle: "Engineering discipline",
-      body: "Code should be clear, modular, and easy for any engineer to inherit. I write the README I wish I had: clean module boundaries, documented architecture decisions, and a CI/CD pipeline on every project so the system runs smoothly without me.",
-      highlights: ["Modular Services", "Vercel & Render CI/CD", "Offline-First Sync", "Clean Documentation"],
-    },
-  ];
-
   return (
     <section
-      id="philosophy"
-      aria-labelledby="philosophy-heading"
-      className="border-t border-border bg-canvas-subtle/40"
+      id="decisions"
+      aria-labelledby="decisions-heading"
+      className="border-t border-border bg-canvas"
     >
-      <div className="mx-auto max-w-[1360px] px-6 py-20 md:px-10 md:py-28">
+      <div className="mx-auto max-w-[1360px] px-6 py-20 md:px-10 md:py-24">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <FadeUp>
-              <SectionLabel index="04">Engineering Philosophy</SectionLabel>
-            </FadeUp>
-            <FadeUp delay={0.1}>
-              <h2
-                id="philosophy-heading"
-                className="mt-6 font-serif text-[clamp(2rem,4vw,3.25rem)] leading-[1.12] tracking-tight text-ink max-w-2xl"
-              >
-                Principles for building{" "}
-                <span className="italic text-accent">resilient software.</span>
-              </h2>
-            </FadeUp>
-          </div>
-          <FadeUp delay={0.15}>
-            <p className="max-w-md text-sm leading-relaxed text-ink-muted">
-              How I approach architecture, code quality, and delivery to ensure systems remain dependable as they scale, and readable when the next engineer inherits them.
+          <FadeUp>
+            <h2
+              id="decisions-heading"
+              className="max-w-2xl font-sans text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.03em] text-ink"
+            >
+              Engineering decisions
+            </h2>
+          </FadeUp>
+          <FadeUp delay={0.1}>
+            <p className="max-w-md text-base leading-relaxed text-ink-soft">
+              Three problems from my projects and how I handled them.
             </p>
           </FadeUp>
         </div>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {pillars.map((pillar, i) => (
-            <FadeUp key={pillar.title} delay={0.1 + i * 0.08}>
-              <div className="group flex h-full flex-col justify-between rounded-2xl border border-border/90 bg-white p-7 shadow-sm transition-all duration-300 hover:border-accent/40 hover:shadow-md md:p-8">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-semibold text-accent">
-                      {pillar.num}
-                    </span>
-                    <span className="font-mono text-[0.6875rem] uppercase tracking-wider text-ink-muted">
-                      {pillar.subtitle}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-4 font-serif text-2xl font-normal leading-snug text-ink group-hover:text-accent transition-colors">
-                    {pillar.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                    {pillar.body}
-                  </p>
+        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+          {decisions.map((item, i) => (
+            <FadeUp key={item.title} delay={0.08 + i * 0.06}>
+              <article className="flex h-full flex-col rounded-xl border border-border bg-white p-7 transition-colors hover:border-ink/30">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-sm text-ink-muted">{item.context}</span>
                 </div>
 
-                <div className="mt-6 border-t border-border/70 pt-4">
-                  <div className="flex flex-wrap gap-1.5">
-                    {pillar.highlights.map((h) => (
-                      <span
-                        key={h}
-                        className="rounded border border-border/80 bg-canvas-subtle px-2 py-0.5 font-mono text-[0.6875rem] text-ink-soft"
-                      >
-                        {h}
-                      </span>
-                    ))}
+                <h3 className="mt-4 font-sans text-xl font-semibold tracking-tight text-ink">
+                  {item.title}
+                </h3>
+
+                <dl className="mt-5 space-y-4 border-t border-border pt-5 text-sm leading-relaxed">
+                  <div>
+                    <dt className="text-xs font-semibold text-ink-muted">
+                      Problem
+                    </dt>
+                    <dd className="mt-1 text-ink-soft">{item.problem}</dd>
                   </div>
-                </div>
-              </div>
+                  <div>
+                    <dt className="text-xs font-semibold text-ink-muted">
+                      Decision
+                    </dt>
+                    <dd className="mt-1 font-medium text-ink">{item.decision}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs font-semibold text-ink-muted">
+                      How
+                    </dt>
+                    <dd className="mt-1 text-ink-muted">{item.implementation}</dd>
+                  </div>
+                </dl>
+              </article>
             </FadeUp>
           ))}
         </div>

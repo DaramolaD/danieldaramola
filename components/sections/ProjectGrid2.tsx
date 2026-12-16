@@ -1,131 +1,109 @@
-import Link from "next/link";
-import { Reveal } from "./Reveal";
-import { SectionLabel } from "./SectionLabel";
-import { projects } from "@/lib/projectsReal";
 import Image from "next/image";
+import Link from "next/link";
+import { projects } from "@/lib/projects";
 
+// Every project is visible as a card; nothing is hidden behind a switcher.
+// Order and visibility come from projectOrder in lib/projectsReal.ts.
 export function ProjectGrid2() {
   return (
-    <section id="work" className="border-t border-border bg-canvas-subtle/30">
-      <div className="mx-auto max-w-[1360px] px-6 py-20 md:px-10 md:py-28">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <Reveal>
-              <SectionLabel index="02">Selected Case Studies</SectionLabel>
-            </Reveal>
-            <Reveal delay={80}>
-              <h2 className="mt-6 font-serif text-[clamp(2rem,4vw,3.5rem)] leading-[1.1] tracking-tight text-ink max-w-3xl">
-                Featured engineering projects &amp;{" "}
-                <span className="italic text-accent">production platforms.</span>
-              </h2>
-            </Reveal>
-          </div>
-          <Reveal delay={120}>
-            <p className="max-w-md text-sm leading-relaxed text-ink-muted">
-              Real systems built for real operational workflows, detailing the architecture decisions and outcomes behind each one.
-            </p>
-          </Reveal>
+    <section id="work" className="border-t border-border bg-canvas">
+      <div className="mx-auto max-w-[1360px] px-6 py-20 md:px-10 md:py-24">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="font-sans text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.03em] text-ink">
+            Selected work
+          </h2>
+          <Link
+            href="/work"
+            className="text-sm font-medium text-ink-soft underline-offset-4 transition-colors hover:text-accent hover:underline"
+          >
+            All projects →
+          </Link>
         </div>
 
-        <div className="mt-16 space-y-20 md:space-y-28">
-          {projects.map((p, i) => (
-            <Reveal key={p.name} delay={60}>
-              <article className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-                <div className={`lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}>
+        <div className="mt-12 space-y-16 md:space-y-20">
+          {projects.map((p) => (
+            <article
+              key={p.slug}
+              className="grid items-center gap-8 border-t border-border pt-12 first:border-t-0 first:pt-0 lg:grid-cols-12 lg:gap-12 md:pt-16"
+            >
+              <Link
+                href={`/work/${p.slug}`}
+                className="group block overflow-hidden rounded-xl border border-border bg-canvas-subtle lg:col-span-7"
+              >
+                <Image
+                  src={p.image}
+                  alt={p.imageAlt}
+                  sizes="(max-width: 1024px) 100vw, 760px"
+                  className="aspect-[16/10] h-auto w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+              </Link>
+
+              <div className="lg:col-span-5">
+                <p className="text-sm text-ink-muted">
+                  {p.tag} · {p.status}
+                </p>
+
+                <h3 className="mt-2 font-sans text-2xl font-semibold tracking-tight text-ink md:text-3xl">
                   <Link
                     href={`/work/${p.slug}`}
-                    className="group block overflow-hidden rounded-2xl border border-border/90 bg-white shadow-sm transition-all duration-300 hover:border-accent/40 hover:shadow-md"
+                    className="transition-colors hover:text-accent"
                   >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-canvas-subtle">
-                      <Image
-                        src={p.image}
-                        alt={`${p.name} product screenshot`}
-                        loading="lazy"
-                        width={1600}
-                        height={1000}
-                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-                      />
-                    </div>
+                    {p.name}
                   </Link>
-                </div>
+                </h3>
 
-                <div
-                  className={`lg:col-span-5 ${i % 2 ? "lg:order-1 lg:pr-4" : "lg:pl-4"}`}
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
-                      {p.tag}
-                    </span>
-                    <span className="text-ink-muted/50">·</span>
-                    <span className="font-mono text-xs text-ink-muted">
-                      {p.year}
-                    </span>
-                  </div>
+                <p className="mt-3 text-base leading-relaxed text-ink-soft">
+                  {p.summary}
+                </p>
 
-                  <h3 className="mt-3 font-serif text-3xl font-normal leading-tight text-ink md:text-4xl">
-                    <Link
-                      href={`/work/${p.slug}`}
-                      className="transition-colors hover:text-accent"
-                    >
-                      {p.name}
-                    </Link>
-                  </h3>
+                <p className="mt-5 text-sm text-ink">
+                  <span className="text-ink-muted">My role: </span>
+                  {p.role}
+                </p>
 
-                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                    {p.tagline}
-                  </p>
-
-                  <div className="mt-6 flex flex-wrap gap-1.5">
-                    {p.stack.slice(0, 5).map((s) => (
+                <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink-soft">
+                  {p.impact.slice(0, 2).map((item) => (
+                    <li key={item} className="flex gap-2.5">
                       <span
-                        key={s}
-                        className="rounded-md border border-border/80 bg-canvas px-2.5 py-1 font-mono text-[0.6875rem] text-ink-soft"
-                      >
-                        {s}
-                      </span>
-                    ))}
-                    {p.stack.length > 5 ? (
-                      <span className="rounded-md border border-border/80 bg-canvas px-2 py-1 font-mono text-[0.6875rem] text-ink-muted">
-                        +{p.stack.length - 5}
-                      </span>
-                    ) : null}
-                  </div>
+                        className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink-muted"
+                        aria-hidden
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
 
-                  <dl className="mt-6 space-y-3 border-t border-border pt-5 text-xs leading-relaxed">
-                    <div className="flex gap-3">
-                      <dt className="w-20 shrink-0 font-mono uppercase tracking-wider text-ink-muted">
-                        Role
-                      </dt>
-                      <dd className="font-medium text-ink">{p.role}</dd>
-                    </div>
-
-                    <div className="flex gap-3">
-                      <dt className="w-20 shrink-0 font-mono uppercase tracking-wider text-ink-muted">
-                        Impact
-                      </dt>
-                      <dd className="space-y-1 text-ink-soft">
-                        {p.impact.slice(0, 2).map((imp) => (
-                          <div key={imp} className="flex items-start gap-1.5">
-                            <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                            <span>{imp}</span>
-                          </div>
-                        ))}
-                      </dd>
-                    </div>
-                  </dl>
-
-                  <div className="mt-7">
-                    <Link
-                      href={`/work/${p.slug}`}
-                      className="inline-flex items-center gap-2 font-mono text-xs font-medium text-ink transition-colors hover:text-accent"
+                <ul className="mt-5 flex flex-wrap gap-1.5">
+                  {p.stack.slice(0, 4).map((s) => (
+                    <li
+                      key={s}
+                      className="rounded border border-border bg-white px-2 py-0.5 font-mono text-xs text-ink-soft"
                     >
-                      Read full case study
-                      <span aria-hidden>→</span>
-                    </Link>
-                  </div>
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-6 flex flex-wrap items-center gap-5 text-sm font-medium">
+                  <Link
+                    href={`/work/${p.slug}`}
+                    className="text-ink underline-offset-4 transition-colors hover:text-accent hover:underline"
+                  >
+                    Read case study →
+                  </Link>
+                  {p.liveUrl ? (
+                    <a
+                      href={p.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-ink-soft underline-offset-4 transition-colors hover:text-accent hover:underline"
+                    >
+                      Live site ↗
+                    </a>
+                  ) : null}
                 </div>
-              </article>
-            </Reveal>
+              </div>
+            </article>
           ))}
         </div>
       </div>

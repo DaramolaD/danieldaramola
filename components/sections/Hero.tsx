@@ -1,120 +1,101 @@
-"use client";
-
 import Image from "next/image";
-import { FadeUp } from "@/components/motion/FadeUp";
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
-import { Parallax } from "@/components/motion/Parallax";
 import { siteConfig } from "@/lib/constants";
-import heroImg from "@/public/heroImg.png";
+import montePlots from "@/public/project/montedoalecrim-plots.webp";
 
+// The hero shows one flagship project. Browsing all projects happens in the
+// Selected work section below, so it isn't repeated here.
+const FEATURED = {
+  name: "Monte do Alecrim",
+  description: "Land sales web app, live",
+  caseStudy: "/work/monte-do-alecrim",
+  liveUrl: "https://montedoalecrim.vercel.app/",
+  image: montePlots,
+  alt: "Monte do Alecrim interactive plot map: aerial view of building plots coloured by availability, with a detail card for plot 06",
+};
+
+// Content uses plain CSS animation, so it is visible without waiting for JavaScript.
 export function Hero() {
-  const stats = [
-    { value: "Production", label: "End-to-end SaaS & platform delivery" },
-    { value: "Full-Stack", label: "Next.js · FastAPI · Node.js" },
-    { value: "Data & Systems", label: "PostgreSQL · MongoDB · PostGIS · Redis" },
-    { value: "Specialty", label: "Multi-tenant SaaS · RBAC · Real-time systems" },
-  ];
-
   return (
-    <section
-      aria-labelledby="hero-heading"
-      className="relative overflow-hidden"
-    >
-      <div className="mx-auto max-w-[1360px] px-6 pt-12 pb-20 md:px-10 md:pt-16 md:pb-28">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-7">
-            <FadeUp>
-              <div className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-border bg-canvas-subtle/70 px-3.5 py-1.5 text-xs text-ink-muted">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
-                </span>
-                <span className="font-medium text-ink-soft">
-                  {siteConfig.availability}
-                </span>
-              </div>
-            </FadeUp>
+    <section aria-labelledby="hero-heading" className="bg-canvas">
+      <div className="mx-auto max-w-[1360px] px-6 pt-12 pb-16 md:px-10 md:pt-16 md:pb-24">
+        <p className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-border bg-white px-3 py-1 text-sm text-ink-soft">
+          <span className="h-2 w-2 rounded-full bg-emerald-600" aria-hidden />
+          {siteConfig.availability}
+        </p>
 
-            <h1
-              id="hero-heading"
-              className="font-serif text-[clamp(2.5rem,5.5vw,5.25rem)] leading-[1.08] tracking-tight text-ink"
+        <h1
+          id="hero-heading"
+          className="mt-6 max-w-6xl font-sans text-[clamp(2rem,4.2vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink"
+        >
+          <span className="block">{siteConfig.heroHeadline.line1}</span>
+          <span className="block text-ink-muted">
+            {siteConfig.heroHeadline.line2}
+          </span>
+        </h1>
+
+        <div className="mt-10 grid items-start gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-12">
+          <div
+            style={{ animationDelay: "0.1s" }}
+            className="animate-fade-up lg:col-span-5"
+          >
+            <p className="max-w-md text-base leading-relaxed text-ink-soft md:text-lg">
+              {siteConfig.heroBio}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <Button href="/#work">
+                See my work
+                <span aria-hidden>→</span>
+              </Button>
+              <Button href="/#contact" variant="secondary">
+                Get in touch
+              </Button>
+            </div>
+          </div>
+
+          <figure
+            style={{ animationDelay: "0.18s" }}
+            className="animate-fade-up m-0 lg:col-span-7"
+          >
+            <Link
+              href={FEATURED.caseStudy}
+              className="group block overflow-hidden rounded-xl border border-border bg-canvas-subtle shadow-[0_20px_50px_-24px_rgba(20,20,19,0.18)]"
             >
-              <span className="block font-normal">
-                {siteConfig.heroHeadline.line1}
+              <Image
+                src={FEATURED.image}
+                alt={FEATURED.alt}
+                priority
+                sizes="(max-width: 1024px) 100vw, 760px"
+                className="aspect-[16/10] h-auto w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
+              />
+            </Link>
+
+            <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
+              <span className="text-ink">
+                <span className="font-medium">{FEATURED.name}</span>
+                <span className="text-ink-muted"> · {FEATURED.description}</span>
               </span>
-              <span className="block italic text-accent">
-                {siteConfig.heroHeadline.line2}
+              <span className="flex gap-4">
+                <a
+                  href={FEATURED.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-ink-soft underline-offset-4 transition-colors hover:text-accent hover:underline"
+                >
+                  Live site ↗
+                </a>
+                <Link
+                  href={FEATURED.caseStudy}
+                  className="text-ink-soft underline-offset-4 transition-colors hover:text-accent hover:underline"
+                >
+                  Case study →
+                </Link>
               </span>
-            </h1>
-
-            <FadeUp delay={0.15}>
-              <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink-muted">
-                {siteConfig.heroBio}
-              </p>
-            </FadeUp>
-
-            <FadeUp delay={0.25}>
-              <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
-                <Button href="/#work">
-                  Explore selected work
-                  <span aria-hidden>→</span>
-                </Button>
-                <Button href={`mailto:${siteConfig.email}`} variant="secondary">
-                  Get in touch
-                </Button>
-              </div>
-            </FadeUp>
-          </div>
-
-          <FadeUp delay={0.2} className="lg:col-span-5">
-            <figure className="relative isolate">
-              <Parallax
-                amount={28}
-                className="overflow-hidden rounded-xl border border-border bg-canvas-subtle shadow-[0_12px_36px_-12px_rgba(24,23,22,0.12)]"
-              >
-                <Image
-                  src={heroImg}
-                  alt="Portrait of Daniel Daramola"
-                  width={1024}
-                  height={1280}
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="aspect-[4/5] w-full object-cover object-top"
-                />
-                <figcaption className="absolute inset-x-3 bottom-3 flex flex-col gap-2 rounded-lg border border-border/80 bg-canvas/95 p-3.5 text-xs shadow-sm backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <span className="block font-mono text-[0.6875rem] uppercase tracking-wider text-ink-muted">
-                      Role & Focus
-                    </span>
-                    <span className="font-medium text-ink">
-                      Software Engineer & Systems Builder
-                    </span>
-                  </div>
-                  <div className="font-mono text-[0.6875rem] text-accent">
-                    Remote · Worldwide (UTC+1)
-                  </div>
-                </figcaption>
-              </Parallax>
-            </figure>
-          </FadeUp>
+            </figcaption>
+          </figure>
         </div>
-
-        <FadeUp delay={0.35}>
-          <div className="mt-16 border-t border-border pt-8 md:mt-20">
-            <dl className="grid grid-cols-2 gap-6 sm:grid-cols-2 md:grid-cols-4">
-              {stats.map(({ value, label }) => (
-                <div key={label} className="flex flex-col">
-                  <dt className="font-serif text-2xl font-normal text-ink md:text-3xl">
-                    {value}
-                  </dt>
-                  <dd className="mt-1.5 text-xs leading-normal text-ink-muted">
-                    {label}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </FadeUp>
       </div>
     </section>
   );

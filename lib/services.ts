@@ -16,8 +16,8 @@ export const services: ServiceItem[] = [
     title: "Full-Stack SaaS & MVP Development",
     subtitle: "From schema to live production",
     description:
-      "End-to-end architecture and execution for new SaaS products. I take ideas from initial product requirements to production-ready platforms with reliable database schemas, secure APIs, and responsive frontends.",
-    bestFor: "Startups and founders launching a new product from zero to one.",
+      "I build new SaaS products from the first requirements to launch: the database, the API and the frontend.",
+    bestFor: "Founders launching a new product.",
     deliverables: [
       "Relational schema design and database migrations",
       "Type-safe REST API endpoints and data contracts",
@@ -31,10 +31,10 @@ export const services: ServiceItem[] = [
     id: "frontend-engineering",
     number: "02",
     title: "Modern Frontend & Web Applications",
-    subtitle: "High-performance React & Next.js interfaces",
+    subtitle: "React and Next.js",
     description:
-      "Engineered for speed, accessibility, and visual polish. I build reactive web applications with clean component hierarchies, robust state management, and fluid micro-interactions that feel premium on every device.",
-    bestFor: "Teams needing an elevated user experience, high conversion, or a frontend rebuild.",
+      "Fast, accessible web apps in React and Next.js that work well on phones and match the design closely.",
+    bestFor: "Teams that need a frontend built or rebuilt.",
     deliverables: [
       "Modular, reusable TypeScript component systems",
       "Complex state machines and data flow architectures",
@@ -48,10 +48,10 @@ export const services: ServiceItem[] = [
     id: "backend-apis",
     number: "03",
     title: "Backend Architecture & API Systems",
-    subtitle: "FastAPI and Node.js backend infrastructure",
+    subtitle: "FastAPI and Node.js",
     description:
-      "Scalable backend services engineered with Python (FastAPI) and Node.js. Focused on clear API contracts, high throughput, secure payment handling, and database integrity.",
-    bestFor: "Products requiring reliable APIs, multi-role security, or third-party integrations.",
+      "APIs in Python (FastAPI) or Node.js, with clear contracts, secure payments and a well-designed database.",
+    bestFor: "Products that need reliable APIs, user roles or third-party integrations.",
     deliverables: [
       "RESTful API design with interactive OpenAPI / Swagger documentation",
       "Secure authentication flows (JWT, OAuth, role-based access)",
@@ -65,10 +65,10 @@ export const services: ServiceItem[] = [
     id: "dashboards-portals",
     number: "04",
     title: "Operations Dashboards & Portals",
-    subtitle: "Data-dense tools for daily workflows",
+    subtitle: "Internal tools and admin panels",
     description:
-      "Specialized internal tools, administrative panels, and multi-tenant portals designed to solve operational bottlenecks. Built for clarity, fast data filtering, and heavy everyday usage by operations and management teams.",
-    bestFor: "Logistics, PropTech, HR, and SaaS businesses managing complex workflows.",
+      "Internal tools, admin panels and multi-tenant portals for teams that use them all day, with fast filtering and clear layouts.",
+    bestFor: "Logistics, real estate, HR and other businesses with complex workflows.",
     deliverables: [
       "Multi-role permissions (admin, manager, dispatcher, client)",
       "Data-dense tables with live sorting, filtering, and export",
@@ -92,7 +92,7 @@ export const engagementModels: EngagementModel[] = [
     title: "Full-Time or Embedded Role",
     period: "Long-term / Ongoing",
     description:
-      "Direct integration into your engineering team. Owning critical full-stack features from conception to production with daily communication and sprint velocity.",
+      "I join your team and own full-stack features from idea to production.",
     features: [
       "Full-stack feature ownership (Frontend + Backend)",
       "Active participation in technical design and code reviews",
@@ -104,7 +104,7 @@ export const engagementModels: EngagementModel[] = [
     title: "Fixed-Scope MVP Build",
     period: "4 - 8 Weeks",
     description:
-      "A structured build sprint taking your product from wireframes and requirements to a live production deployment ready for real users and investors.",
+      "A fixed-scope build that takes your product from wireframes to a live app real users can sign up to.",
     features: [
       "End-to-end technical scoping and architecture",
       "Weekly milestone releases and staging previews",
@@ -116,7 +116,7 @@ export const engagementModels: EngagementModel[] = [
     title: "Engineering Contract & Feature Sprint",
     period: "Flexible / Milestone-based",
     description:
-      "Targeted execution to ship high-priority features, rebuild slow dashboards, integrate payment systems, or refactor legacy bottlenecks.",
+      "Shipping specific features, rebuilding slow dashboards, adding payments or cleaning up old code.",
     features: [
       "Focused scope on specific high-impact deliverables",
       "Rapid turnaround with minimal management overhead",
@@ -131,25 +131,25 @@ export const workingProcess = [
     step: "01",
     title: "Scoping & Architecture",
     description:
-      "We map out user flows, database entities, and API contracts before writing code, ensuring the architecture directly supports business goals without rework.",
+      "We map out the user flows, data and API before writing code, so we don't have to rebuild later.",
   },
   {
     step: "02",
     title: "Iterative Build Sprints",
     description:
-      "Development happens in focused increments with frequent previews on staging environments, keeping you informed on real progress every week.",
+      "I build in small pieces with a preview link you can try, and update you every week.",
   },
   {
     step: "03",
     title: "Hardening & Polish",
     description:
-      "Rigorous testing across screen sizes, API error handling, edge-case validation, and performance optimization to ensure high reliability.",
+      "Testing on different screens, handling errors and edge cases, and making it fast.",
   },
   {
     step: "04",
     title: "Production Launch & Support",
     description:
-      "Zero-downtime deployment, environment variable audits, post-launch smoke tests, and handover documentation so your team can maintain and scale effortlessly.",
+      "Launch, checks after launch, and handover notes so your team can maintain it.",
   },
 ];
 

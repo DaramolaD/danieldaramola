@@ -5,7 +5,6 @@ import {
   motion,
   useReducedMotion,
 } from "motion/react";
-import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { ContactNavLink } from "@/components/layout/ContactNavLink";
 import { navLinks, siteConfig } from "@/lib/constants";
@@ -129,7 +128,7 @@ export function MobileNav() {
                       <ContactNavLink
                         href={link.href}
                         label={link.label}
-                        className="block w-full rounded-sm px-2 py-3.5 text-left font-serif text-2xl text-ink transition-colors hover:bg-surface hover:text-accent"
+                        className="block w-full rounded-sm px-2 py-3.5 text-left font-sans text-2xl font-semibold tracking-tight text-ink transition-colors hover:bg-surface hover:text-accent"
                         onNavigate={close}
                       />
                     </motion.div>

@@ -9,17 +9,16 @@ export function MarqueeBar() {
   const prefersReduced = useReducedMotion();
 
   const items = [
-    "Next.js & React 19",
-    "Python (FastAPI)",
+    "React & Next.js",
+    "TypeScript",
     "Node.js & Express",
-    "TypeScript & MERN",
+    "Python & FastAPI",
     "PostgreSQL & Supabase",
-    "MongoDB & Mongoose",
-    "TanStack Query & Zustand",
-    "Flutterwave Payments",
-    "Leaflet & Mapbox",
-    "Multi-Tenant SaaS Architecture",
-    "Role-Based Access Control",
+    "MongoDB",
+    "TanStack Query",
+    "SaaS & Business Systems",
+    "Role-Based Workflows",
+    "API Integration",
   ];
 
   return (

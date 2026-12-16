@@ -1,27 +1,29 @@
 import { ProjectCard } from "@/components/sections/ProjectCard";
-import { SectionHeading } from "@/components/sections/SectionHeading";
 import { projects } from "@/lib/projects";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
   title: "Work",
   description:
-    "Software engineering case studies: PropTech SaaS, fuel logistics platforms, and operational dashboards.",
+    "Case studies from Daniel Daramola: a live land sales web app, fuel station software, a real estate platform and an agritech prototype.",
   path: "/work",
 });
 
 export default function WorkPage() {
   return (
-    <main id="main-content" className="bg-canvas py-20 md:py-28">
+    <main id="main-content" className="bg-canvas py-12 md:py-16">
       <div className="mx-auto max-w-[1360px] px-6 md:px-10">
-        <SectionHeading
-          as="h1"
-          label="Portfolio"
-          line1="Engineering products"
-          line2="that power real operations."
-        />
+        <div className="mb-12 max-w-2xl">
+          <h1 className="font-sans text-[clamp(2.25rem,5vw,4rem)] font-semibold tracking-[-0.035em] text-ink">
+            Work
+          </h1>
+          <p className="mt-4 text-lg leading-relaxed text-ink-soft">
+            Real estate, fuel-station and farming software I&apos;ve worked on,
+            with what I built and what I learned on each.
+          </p>
+        </div>
 
-        <div className="mt-16 grid gap-x-10 gap-y-20 md:grid-cols-2 md:gap-y-28">
+        <div className="grid gap-8 md:grid-cols-2 lg:gap-10">
           {projects.map((project, index) => (
             <ProjectCard key={project.slug} project={project} index={index} />
           ))}

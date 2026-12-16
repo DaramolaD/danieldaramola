@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ContactNavLink } from "@/components/layout/ContactNavLink";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { ContactModalTrigger } from "@/components/ui/ContactModalTrigger";
-import { navLinks, siteConfig } from "@/lib/constants";
+import { navLinks } from "@/lib/constants";
 
 export function SiteHeader() {
   return (
@@ -16,9 +16,10 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-6 md:px-10 lg:grid lg:grid-cols-3">
         <Link
           href="/"
-          className="min-w-0 truncate font-serif text-lg tracking-tight text-ink sm:text-xl"
+          className="inline-flex min-w-0 items-center gap-1.5 font-mono text-sm font-semibold tracking-tight text-ink sm:text-base"
         >
-          {siteConfig.name}
+          <span>daramola</span>
+          <span className="inline-block h-2 w-2 rounded-xs bg-accent" aria-hidden />
         </Link>
 
         <nav

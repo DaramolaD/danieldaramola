@@ -31,18 +31,18 @@ export function CtaBand({
     <section
       id={id}
       aria-labelledby={id ? `${id}-heading` : undefined}
-      className={`border-y border-border bg-surface/50 py-16 md:py-20 ${className}`}
+      className={`border-y border-border bg-canvas-subtle/40 py-16 md:py-24 ${className}`}
     >
-      <div className="container-site">
+      <div className="mx-auto max-w-[1360px] px-6 md:px-10">
         <div className="mx-auto max-w-2xl text-center">
           {eyebrow ? (
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-accent">
               {eyebrow}
             </p>
           ) : null}
           <h2
             id={id ? `${id}-heading` : undefined}
-            className="mt-4 font-serif text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.1] tracking-tight text-ink"
+            className="mt-4 font-sans text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink"
           >
             {title}
           </h2>
@@ -50,11 +50,11 @@ export function CtaBand({
             {description}
           </p>
           {showAvailability ? (
-            <p className="mt-4 text-sm font-medium text-accent">
+            <p className="mt-4 font-mono text-xs uppercase tracking-wider text-ink-soft">
               {siteConfig.availability}
             </p>
           ) : null}
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-5">
+          <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-5">
             <Button href={primaryHref}>{primaryLabel}</Button>
             {secondaryLabel && secondaryHref ? (
               <Button href={secondaryHref} variant="secondary">
@@ -64,7 +64,7 @@ export function CtaBand({
           </div>
           <a
             href={primaryHref}
-            className="mt-8 inline-block text-sm text-ink-muted underline-offset-4 transition-colors hover:text-accent hover:underline"
+            className="mt-8 inline-block font-mono text-xs text-ink-muted underline-offset-4 transition-colors hover:text-accent hover:underline"
           >
             {siteConfig.email}
           </a>
