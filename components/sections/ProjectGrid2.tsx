@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { TrackedLink } from "@/components/ui/TrackedLink";
 import { projects } from "@/lib/projects";
 
 // Every project is visible as a card; nothing is hidden behind a switcher.
@@ -92,14 +93,14 @@ export function ProjectGrid2() {
                     Read case study →
                   </Link>
                   {p.liveUrl ? (
-                    <a
+                    <TrackedLink
                       href={p.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      event="live_site_click"
+                      eventParams={{ project: p.slug, from: "home_card" }}
                       className="text-ink-soft underline-offset-4 transition-colors hover:text-accent hover:underline"
                     >
                       Live site ↗
-                    </a>
+                    </TrackedLink>
                   ) : null}
                 </div>
               </div>

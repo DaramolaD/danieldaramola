@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { TrackedLink } from "@/components/ui/TrackedLink";
 import { Button } from "@/components/ui/Button";
 import { siteConfig } from "@/lib/constants";
 import montePlots from "@/public/project/montedoalecrim-plots.webp";
@@ -78,14 +79,14 @@ export function Hero() {
                 <span className="text-ink-muted"> · {FEATURED.description}</span>
               </span>
               <span className="flex gap-4">
-                <a
+                <TrackedLink
                   href={FEATURED.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  event="live_site_click"
+                  eventParams={{ project: "monte-do-alecrim", from: "hero" }}
                   className="text-ink-soft underline-offset-4 transition-colors hover:text-accent hover:underline"
                 >
                   Live site ↗
-                </a>
+                </TrackedLink>
                 <Link
                   href={FEATURED.caseStudy}
                   className="text-ink-soft underline-offset-4 transition-colors hover:text-accent hover:underline"

@@ -3,6 +3,7 @@
 import { siteConfig } from "@/lib/constants";
 import { ExternalArrow } from "../ui/ExternalArrow";
 import { useState } from "react";
+import { trackEvent } from "@/lib/track";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -11,6 +12,7 @@ export function Contact() {
     try {
       await navigator.clipboard.writeText(siteConfig.email);
       setCopied(true);
+      trackEvent("email_copied", { from: "footer" });
       setTimeout(() => setCopied(false), 2000);
     } catch {
       // fallback
@@ -36,6 +38,7 @@ export function Contact() {
           <div className="mt-10 flex flex-wrap items-center gap-3.5">
             <a
               href={`mailto:${siteConfig.email}`}
+              onClick={() => trackEvent("email_click", { from: "footer_button" })}
               className="inline-flex min-h-11 items-center gap-2.5 rounded-md bg-accent px-5 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
             >
               Email me
@@ -61,6 +64,7 @@ export function Contact() {
               <div className="mt-2 text-sm text-canvas/80">
                 <a
                   href={`mailto:${siteConfig.email}`}
+                  onClick={() => trackEvent("email_click", { from: "footer_link" })}
                   className="transition-colors hover:text-accent"
                 >
                   {siteConfig.email}

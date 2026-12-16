@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps) {
 
   return createMetadata({
     title: `${project.name} | ${project.tag}`,
-    description: project.tagline,
+    description: project.summary,
     path: `/work/${project.slug}`,
   });
 }

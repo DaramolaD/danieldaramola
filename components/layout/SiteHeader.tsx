@@ -16,9 +16,10 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-6 md:px-10 lg:grid lg:grid-cols-3">
         <Link
           href="/"
+          aria-label="Daniel Daramola, home"
           className="inline-flex min-w-0 items-center gap-1.5 font-mono text-sm font-semibold tracking-tight text-ink sm:text-base"
         >
-          <span>daramola</span>
+          <span>daniel.d</span>
           <span className="inline-block h-2 w-2 rounded-xs bg-accent" aria-hidden />
         </Link>
 

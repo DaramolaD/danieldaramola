@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
+import { TrackedLink } from "@/components/ui/TrackedLink";
 import { getAdjacentProjects } from "@/lib/projects";
 import type { Project } from "@/lib/projectsReal";
 
@@ -72,7 +73,14 @@ export function ProjectDetail({ project }: { project: Project }) {
         {project.liveUrl || project.repoUrl ? (
           <div className="mt-8 flex flex-wrap gap-3">
             {project.liveUrl ? (
-              <Button href={project.liveUrl}>Visit live site ↗</Button>
+              <TrackedLink
+                href={project.liveUrl}
+                event="live_site_click"
+                eventParams={{ project: project.slug, from: "case_study" }}
+                className={buttonClasses("primary")}
+              >
+                Visit live site ↗
+              </TrackedLink>
             ) : null}
             {project.repoUrl ? (
               <Button href={project.repoUrl} variant="secondary">

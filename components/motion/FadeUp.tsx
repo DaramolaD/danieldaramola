@@ -1,31 +1,23 @@
-"use client";
-
-import { motion } from "motion/react";
 import type { ReactNode } from "react";
 
 /**
- * FadeUp — subtle fade + lift for paragraphs, captions, list items.
+ * FadeUp: a subtle fade and lift as the block scrolls into view.
+ *
+ * CSS only (see `.reveal` in globals.css). The content is in the HTML and
+ * visible without JavaScript, so it can't hurt SEO, load time or first paint.
+ * Browsers without scroll-driven animations, and people who prefer reduced
+ * motion, simply see the content with no animation.
+ *
+ * `delay` and `y` are kept so existing call sites don't need to change.
  */
 export function FadeUp({
   children,
-  delay = 0,
-  className,
-  y = 20,
+  className = "",
 }: {
   children: ReactNode;
   delay?: number;
   className?: string;
   y?: number;
 }) {
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={`reveal ${className}`.trim()}>{children}</div>;
 }

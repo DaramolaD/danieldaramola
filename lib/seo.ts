@@ -66,11 +66,11 @@ export function projectJsonLd(project: Project) {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: project.name,
-    description: project.tagline,
+    description: project.summary,
     url,
     dateCreated: project.year,
     genre: project.tag,
-    image: project.image.src, // StaticImageData -> string
+    image: new URL(project.image.src, siteConfig.url).toString(),
     author: {
       "@type": "Person",
       name: siteConfig.name,

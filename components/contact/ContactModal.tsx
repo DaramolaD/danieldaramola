@@ -4,6 +4,13 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useContactModal } from "@/components/contact/ContactModalContext";
 import { siteConfig } from "@/lib/constants";
+import { trackEvent } from "@/lib/track";
+
+type Status = "idle" | "sending" | "sent" | "error";
+
+// Formspree form ID, e.g. "xyzabcde" from https://formspree.io/f/xyzabcde
+const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID;
+const FAILED = "Your message couldn't be sent.";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -21,13 +28,19 @@ export function ContactModal() {
   const [email, setEmail] = useState("");
   const [messageSubject, setMessageSubject] = useState(subject);
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState(""); // honeypot, stays empty for people
+  const [status, setStatus] = useState<Status>("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   // Reset the subject each time the modal opens (adjusting state during
   // render instead of in an effect avoids an extra render pass).
   const [wasOpen, setWasOpen] = useState(isOpen);
   if (isOpen !== wasOpen) {
     setWasOpen(isOpen);
-    if (isOpen) setMessageSubject(subject);
+    if (isOpen) {
+      setMessageSubject(subject);
+      if (status !== "sending") setStatus("idle");
+    }
   }
 
   useEffect(() => {
@@ -52,25 +65,56 @@ export function ContactModal() {
   }, [isOpen, close]);
 
   const handleSubmit = useCallback(
-    (e: React.FormEvent) => {
+    async (e: React.FormEvent) => {
       e.preventDefault();
-      const body = [
-        name && `Name: ${name}`,
-        email && `Email: ${email}`,
-        "",
-        message,
-      ]
-        .filter(Boolean)
-        .join("\n");
+      if (status === "sending") return;
+      setStatus("sending");
+      setErrorMessage("");
 
-      const params = new URLSearchParams({
-        subject: messageSubject || "Project inquiry",
-        body,
-      });
-      window.location.href = `mailto:${siteConfig.email}?${params.toString()}`;
-      close();
+      try {
+        if (!FORMSPREE_ID) throw new Error(FAILED);
+        if (website) {
+          // Honeypot filled in: almost certainly a bot. Pretend it worked.
+          setStatus("sent");
+          return;
+        }
+
+        const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name,
+            email, // Formspree uses this as the reply-to address
+            message,
+            _subject: `[Portfolio] ${messageSubject || `Message from ${name || email}`}`,
+            _gotcha: website,
+          }),
+        });
+
+        if (!res.ok) {
+          const data = (await res.json().catch(() => ({}))) as {
+            errors?: { message?: string }[];
+          };
+          throw new Error(data.errors?.[0]?.message || FAILED);
+        }
+
+        setStatus("sent");
+        setName("");
+        setEmail("");
+        setMessage("");
+        trackEvent("contact_form_sent");
+      } catch (err) {
+        setStatus("error");
+        setErrorMessage(
+          err instanceof Error && err.message ? err.message : FAILED,
+        );
+        trackEvent("contact_form_failed");
+      }
     },
-    [name, email, message, messageSubject, close],
+    [name, email, message, messageSubject, website, status],
   );
 
   const transition = reducedMotion
@@ -155,15 +199,14 @@ export function ContactModal() {
                   id={descId}
                   className="text-sm leading-relaxed text-ink-muted"
                 >
-                  Share what you&apos;re building, your timeline, and where you
-                  need help. Submitting opens your email app with everything
-                  pre-filled.
+                  Tell me about the role or project. Your message comes straight
+                  to my inbox, and I usually reply within 24 hours.
                 </p>
 
                 <div className="mt-6 space-y-5">
                   <div className="grid gap-5 sm:grid-cols-2">
                     <label className="block sm:col-span-1">
-                      <span className="text-xs font-medium uppercase tracking-[0.16em] text-ink-muted">
+                      <span className="text-sm font-medium text-ink">
                         Name
                       </span>
                       <input
@@ -177,7 +220,7 @@ export function ContactModal() {
                       />
                     </label>
                     <label className="block sm:col-span-1">
-                      <span className="text-xs font-medium uppercase tracking-[0.16em] text-ink-muted">
+                      <span className="text-sm font-medium text-ink">
                         Email <span className="text-accent">*</span>
                       </span>
                       <input
@@ -194,7 +237,7 @@ export function ContactModal() {
                   </div>
 
                   <label className="block">
-                    <span className="text-xs font-medium uppercase tracking-[0.16em] text-ink-muted">
+                    <span className="text-sm font-medium text-ink">
                       Subject
                     </span>
                     <input
@@ -207,7 +250,7 @@ export function ContactModal() {
                   </label>
 
                   <label className="block">
-                    <span className="text-xs font-medium uppercase tracking-[0.16em] text-ink-muted">
+                    <span className="text-sm font-medium text-ink">
                       Message <span className="text-accent">*</span>
                     </span>
                     <textarea
@@ -217,9 +260,45 @@ export function ContactModal() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       className={`${fieldClass} min-h-[7.5rem] resize-y`}
-                      placeholder="What are you building? What stage are you at? Where do you need an engineer?"
+                      placeholder="What's the role or project, and when would you like to start?"
                     />
                   </label>
+
+                  {/* Honeypot: hidden from people and screen readers, bots fill it in */}
+                  <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                    <label>
+                      Website
+                      <input
+                        type="text"
+                        name="website"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={website}
+                        onChange={(e) => setWebsite(e.target.value)}
+                      />
+                    </label>
+                  </div>
+                </div>
+
+                <div aria-live="polite" className="mt-5 text-sm">
+                  {status === "sent" ? (
+                    <p className="rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-emerald-900">
+                      Thanks, your message has been sent. I&apos;ll get back to
+                      you soon.
+                    </p>
+                  ) : null}
+                  {status === "error" ? (
+                    <p className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-red-900">
+                      {errorMessage} Please email me directly at{" "}
+                      <a
+                        href={`mailto:${siteConfig.email}`}
+                        className="font-medium underline underline-offset-2"
+                      >
+                        {siteConfig.email}
+                      </a>
+                      .
+                    </p>
+                  ) : null}
                 </div>
               </div>
 
@@ -228,14 +307,15 @@ export function ContactModal() {
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <button
                     type="submit"
-                    className="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-ink bg-ink px-5 text-sm font-medium text-canvas transition-colors hover:border-accent hover:bg-accent sm:w-auto"
+                    disabled={status === "sending"}
+                    className="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-ink bg-ink px-5 text-sm font-medium text-canvas transition-colors hover:border-accent hover:bg-accent disabled:cursor-wait disabled:opacity-60 sm:w-auto"
                   >
-                    Send via email
+                    {status === "sending" ? "Sending…" : "Send message"}
                   </button>
                   <a
                     href={`mailto:${siteConfig.email}`}
                     className="text-center text-sm text-ink-muted underline-offset-4 transition-colors hover:text-accent hover:underline sm:text-left"
-                    onClick={close}
+                    onClick={() => trackEvent("email_click", { from: "contact_form" })}
                   >
                     {siteConfig.email}
                   </a>
