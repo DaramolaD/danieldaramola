@@ -1,17 +1,15 @@
 import type { ReactNode } from "react";
 
 /**
- * FadeUp: a subtle fade and lift as the block scrolls into view.
+ * FadeUp: a short fade and lift the first time the block scrolls into view.
+ * The animation itself lives in RevealOnScroll (mounted in the root layout);
+ * this only marks the element. Content is never hidden in the HTML.
  *
- * CSS only (see `.reveal` in globals.css). The content is in the HTML and
- * visible without JavaScript, so it can't hurt SEO, load time or first paint.
- * Browsers without scroll-driven animations, and people who prefer reduced
- * motion, simply see the content with no animation.
- *
- * `delay` and `y` are kept so existing call sites don't need to change.
+ * `delay` is in seconds. `y` is kept so existing call sites don't change.
  */
 export function FadeUp({
   children,
+  delay = 0,
   className = "",
 }: {
   children: ReactNode;
@@ -19,5 +17,13 @@ export function FadeUp({
   className?: string;
   y?: number;
 }) {
-  return <div className={`reveal ${className}`.trim()}>{children}</div>;
+  const ms = Math.min(Math.round(delay * 1000), 300);
+  return (
+    <div
+      className={`reveal ${className}`.trim()}
+      data-reveal-delay={ms || undefined}
+    >
+      {children}
+    </div>
+  );
 }

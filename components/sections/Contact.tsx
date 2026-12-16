@@ -4,6 +4,7 @@ import { siteConfig } from "@/lib/constants";
 import { ExternalArrow } from "../ui/ExternalArrow";
 import { useState } from "react";
 import { trackEvent } from "@/lib/track";
+import { TypeText } from "@/components/motion/TypeText";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -26,8 +27,8 @@ export function Contact() {
     >
       <div className="mx-auto max-w-[1360px] px-6 py-20 md:px-10 md:py-28">
         <div>
-          <h2 className="max-w-3xl font-sans text-[clamp(2.25rem,5vw,4rem)] font-semibold tracking-[-0.035em] text-canvas">
-            Get in touch
+          <h2 aria-label="Get in touch" className="max-w-3xl font-sans text-[clamp(2.25rem,5vw,4rem)] font-semibold tracking-[-0.035em] text-canvas">
+            <TypeText text="Get in touch" />
           </h2>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-canvas/75">

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { FadeUp } from "@/components/motion/FadeUp";
+import { TypeText } from "@/components/motion/TypeText";
 
 const workflow = [
   {
@@ -37,8 +38,8 @@ export function AboutSection2() {
       <div className="mx-auto max-w-[1360px] px-6 py-20 md:px-10 md:py-24">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <FadeUp className="lg:col-span-5">
-            <h2 className="font-sans text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.03em] text-ink">
-              About me
+            <h2 aria-label="About me" className="font-sans text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.03em] text-ink">
+              <TypeText text="About me" />
             </h2>
             <div className="mt-6 space-y-4 text-base leading-relaxed text-ink-soft">
               <p>

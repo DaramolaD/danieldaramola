@@ -5,6 +5,7 @@ import { Button, buttonClasses } from "@/components/ui/Button";
 import { TrackedLink } from "@/components/ui/TrackedLink";
 import { getAdjacentProjects } from "@/lib/projects";
 import type { Project } from "@/lib/projectsReal";
+import { TypeText } from "@/components/motion/TypeText";
 
 function Block({
   title,
@@ -16,9 +17,12 @@ function Block({
   className?: string;
 }) {
   return (
-    <section className={`border-t border-border pt-12 md:pt-16 ${className}`}>
-      <h2 className="font-sans text-2xl font-semibold tracking-tight text-ink md:text-3xl">
-        {title}
+    <section className={`reveal border-t border-border pt-12 md:pt-16 ${className}`}>
+      <h2
+        aria-label={title}
+        className="font-sans text-2xl font-semibold tracking-tight text-ink md:text-3xl"
+      >
+        <TypeText text={title} />
       </h2>
       <div className="mt-6">{children}</div>
     </section>
@@ -42,6 +46,9 @@ export function ProjectDetail({ project }: { project: Project }) {
 
   return (
     <article className="space-y-12 md:space-y-16">
+      {/* Reading progress: CSS only, hidden where scroll timelines aren't supported */}
+      <div className="read-progress" aria-hidden />
+
       {/* 1. Header */}
       <header>
         <Link
@@ -54,8 +61,11 @@ export function ProjectDetail({ project }: { project: Project }) {
         <p className="mt-6 text-sm text-ink-muted">
           {project.tag} · {project.year}
         </p>
-        <h1 className="mt-3 max-w-4xl font-sans text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-ink">
-          {project.name}
+        <h1
+          aria-label={project.name}
+          className="mt-3 max-w-4xl font-sans text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-ink"
+        >
+          <TypeText text={project.name} trigger="load" speed={45} />
         </h1>
         <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink-soft">
           {project.summary}
@@ -156,7 +166,7 @@ export function ProjectDetail({ project }: { project: Project }) {
             {screens.map((item) => (
               <figure
                 key={item.alt}
-                className="m-0 overflow-hidden rounded-xl border border-border bg-white"
+                className="reveal m-0 overflow-hidden rounded-xl border border-border bg-white"
               >
                 <Image
                   src={item.image}

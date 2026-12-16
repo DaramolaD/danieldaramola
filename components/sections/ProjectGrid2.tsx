@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { TrackedLink } from "@/components/ui/TrackedLink";
 import { projects } from "@/lib/projects";
+import { TypeText } from "@/components/motion/TypeText";
 
 // Every project is visible as a card; nothing is hidden behind a switcher.
 // Order and visibility come from projectOrder in lib/projectsReal.ts.
@@ -10,8 +11,8 @@ export function ProjectGrid2() {
     <section id="work" className="border-t border-border bg-canvas">
       <div className="mx-auto max-w-[1360px] px-6 py-20 md:px-10 md:py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="font-sans text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.03em] text-ink">
-            Selected work
+          <h2 aria-label="Selected work" className="font-sans text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.03em] text-ink">
+            <TypeText text="Selected work" />
           </h2>
           <Link
             href="/work"
@@ -25,7 +26,7 @@ export function ProjectGrid2() {
           {projects.map((p) => (
             <article
               key={p.slug}
-              className="grid items-center gap-8 border-t border-border pt-12 first:border-t-0 first:pt-0 lg:grid-cols-12 lg:gap-12 md:pt-16"
+              className="reveal grid items-center gap-8 border-t border-border pt-12 first:border-t-0 first:pt-0 lg:grid-cols-12 lg:gap-12 md:pt-16"
             >
               <Link
                 href={`/work/${p.slug}`}
@@ -48,8 +49,9 @@ export function ProjectGrid2() {
                   <Link
                     href={`/work/${p.slug}`}
                     className="transition-colors hover:text-accent"
+                    aria-label={p.name}
                   >
-                    {p.name}
+                    <TypeText text={p.name} speed={55} />
                   </Link>
                 </h3>
 

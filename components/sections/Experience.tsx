@@ -1,4 +1,5 @@
 import { Reveal } from "./Reveal";
+import { TypeText } from "@/components/motion/TypeText";
 
 export function Experience() {
   const experience = [
@@ -58,8 +59,8 @@ export function Experience() {
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
             <Reveal>
-              <h2 className="font-sans text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.03em] text-ink">
-                Experience
+              <h2 aria-label="Experience" className="font-sans text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.03em] text-ink">
+                <TypeText text="Experience" />
               </h2>
               <p className="mt-4 max-w-sm text-base leading-relaxed text-ink-soft">
                 Contract, full-time and independent work since 2023.

@@ -1,6 +1,7 @@
 "use client";
 
 import { FadeUp } from "@/components/motion/FadeUp";
+import { TypeText } from "@/components/motion/TypeText";
 
 const decisions = [
   {
@@ -46,10 +47,8 @@ export function ValuesSection() {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <FadeUp>
             <h2
-              id="decisions-heading"
-              className="max-w-2xl font-sans text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.03em] text-ink"
-            >
-              Engineering decisions
+              id="decisions-heading" aria-label="Engineering decisions" className="max-w-2xl font-sans text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.03em] text-ink">
+              <TypeText text="Engineering decisions" />
             </h2>
           </FadeUp>
           <FadeUp delay={0.1}>

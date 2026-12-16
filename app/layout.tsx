@@ -7,6 +7,7 @@ import { createMetadata, organizationJsonLd } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Contact } from "@/components/sections/Contact";
+import { RevealOnScroll } from "@/components/motion/RevealOnScroll";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -46,6 +47,7 @@ export default function RootLayout({
           <Contact />
         </ContactShell>
         <Analytics />
+        <RevealOnScroll />
       </body>
     </html>
   );

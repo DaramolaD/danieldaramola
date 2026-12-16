@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FadeUp } from "@/components/motion/FadeUp";
 import type { Project } from "@/lib/projectsReal";
+import { TypeText } from "@/components/motion/TypeText";
 
 type Props = {
   project: Project;
@@ -36,9 +37,10 @@ export function ProjectCard({ project, index }: Props) {
               <Link
                 href={`/work/${project.slug}`}
                 className="transition-colors hover:text-accent"
-              >
-                {project.name}
-              </Link>
+                    aria-label={project.name}
+                  >
+                    <TypeText text={project.name} speed={55} />
+                  </Link>
             </h3>
 
             <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">

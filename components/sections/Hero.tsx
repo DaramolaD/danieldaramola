@@ -4,6 +4,7 @@ import { TrackedLink } from "@/components/ui/TrackedLink";
 import { Button } from "@/components/ui/Button";
 import { siteConfig } from "@/lib/constants";
 import montePlots from "@/public/project/montedoalecrim-plots.webp";
+import { TypeText } from "@/components/motion/TypeText";
 
 // The hero shows one flagship project. Browsing all projects happens in the
 // Selected work section below, so it isn't repeated here.
@@ -17,6 +18,8 @@ const FEATURED = {
 };
 
 // Content uses plain CSS animation, so it is visible without waiting for JavaScript.
+const HERO_SPEED = 28; // ms per letter
+
 export function Hero() {
   return (
     <section aria-labelledby="hero-heading" className="bg-canvas">
@@ -28,11 +31,23 @@ export function Hero() {
 
         <h1
           id="hero-heading"
+          aria-label={`${siteConfig.heroHeadline.line1} ${siteConfig.heroHeadline.line2}`}
           className="mt-6 max-w-6xl font-sans text-[clamp(2rem,4.2vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink"
         >
-          <span className="block">{siteConfig.heroHeadline.line1}</span>
+          <span className="block">
+            <TypeText
+              text={siteConfig.heroHeadline.line1}
+              trigger="load"
+              speed={HERO_SPEED}
+            />
+          </span>{" "}
           <span className="block text-ink-muted">
-            {siteConfig.heroHeadline.line2}
+            <TypeText
+              text={siteConfig.heroHeadline.line2}
+              trigger="load"
+              speed={HERO_SPEED}
+              delay={siteConfig.heroHeadline.line1.length * HERO_SPEED + 120}
+            />
           </span>
         </h1>
 
@@ -56,10 +71,7 @@ export function Hero() {
             </div>
           </div>
 
-          <figure
-            style={{ animationDelay: "0.18s" }}
-            className="animate-fade-up m-0 lg:col-span-7"
-          >
+          <figure className="m-0 lg:col-span-7">
             <Link
               href={FEATURED.caseStudy}
               className="group block overflow-hidden rounded-xl border border-border bg-canvas-subtle shadow-[0_20px_50px_-24px_rgba(20,20,19,0.18)]"

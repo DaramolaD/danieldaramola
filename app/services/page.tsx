@@ -2,6 +2,7 @@ import { Reveal } from "@/components/sections/Reveal";
 import { services, engagementModels, workingProcess } from "@/lib/services";
 import { siteConfig } from "@/lib/constants";
 import { createMetadata } from "@/lib/seo";
+import { TypeText } from "@/components/motion/TypeText";
 
 export const metadata = createMetadata({
   title: "Services",
@@ -48,8 +49,8 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-[1360px] px-6 py-20 md:px-10 md:py-28">
           <Reveal>
             <div className="max-w-2xl">
-              <h2 className="font-sans text-[clamp(1.875rem,3.5vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
-                What I can help with
+              <h2 aria-label="What I can help with" className="font-sans text-[clamp(1.875rem,3.5vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
+                <TypeText text="What I can help with" />
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-ink-muted md:text-base">
                 Whether you&apos;re starting from scratch or need help with an existing product.
@@ -131,8 +132,8 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-[1360px] px-6 py-20 md:px-10 md:py-28">
           <Reveal>
             <div className="max-w-2xl">
-              <h2 className="font-sans text-[clamp(1.875rem,3.5vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
-                Ways to work together
+              <h2 aria-label="Ways to work together" className="font-sans text-[clamp(1.875rem,3.5vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
+                <TypeText text="Ways to work together" />
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-ink-muted md:text-base">
                 Full-time, a fixed-scope build, or a shorter contract.
@@ -185,8 +186,8 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-[1360px] px-6 py-20 md:px-10 md:py-28">
           <Reveal>
             <div className="max-w-2xl">
-              <h2 className="font-sans text-[clamp(1.875rem,3.5vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
-                How a project runs
+              <h2 aria-label="How a project runs" className="font-sans text-[clamp(1.875rem,3.5vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink">
+                <TypeText text="How a project runs" />
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-ink-muted md:text-base">
                 Regular previews and weekly updates, from planning to launch.
